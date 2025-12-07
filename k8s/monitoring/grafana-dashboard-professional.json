@@ -1,0 +1,659 @@
+{
+    "dashboard": {
+        "title": "Microservices - Professional Monitoring",
+        "uid": "microservices-pro",
+        "tags": [
+            "microservices",
+            "professional",
+            "complete"
+        ],
+        "timezone": "browser",
+        "schemaVersion": 27,
+        "version": 0,
+        "refresh": "5s",
+        "panels": [
+            {
+                "id": 1,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "User Service Health",
+                "targets": [
+                    {
+                        "expr": "up{job=\"user-service\"}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 0.5,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "value": "1",
+                                "text": "UP"
+                            },
+                            {
+                                "type": "value",
+                                "value": "0",
+                                "text": "DOWN"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 2,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 4,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Product Service Health",
+                "targets": [
+                    {
+                        "expr": "up{job=\"product-service\"}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 0.5,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "value": "1",
+                                "text": "UP"
+                            },
+                            {
+                                "type": "value",
+                                "value": "0",
+                                "text": "DOWN"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 3,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 8,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Order Service Health",
+                "targets": [
+                    {
+                        "expr": "up{job=\"order-service\"}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 0.5,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "value": "1",
+                                "text": "UP"
+                            },
+                            {
+                                "type": "value",
+                                "value": "0",
+                                "text": "DOWN"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 4,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 12,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "CPU Usage %",
+                "targets": [
+                    {
+                        "expr": "avg(rate(process_cpu_seconds_total[5m])) * 100",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 100,
+                        "unit": "percent",
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 50,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 80,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "id": 5,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 16,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Memory Usage (MB)",
+                "targets": [
+                    {
+                        "expr": "avg(process_resident_memory_bytes) / 1024 / 1024",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 500,
+                        "unit": "decmbytes",
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 300,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 400,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "gridPos": {
+                    "h": 6,
+                    "w": 4,
+                    "x": 20,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Error Rate %",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total{status=~\"4..|5..\"}[5m])) / sum(rate(flask_http_request_total[5m])) * 100",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 10,
+                        "unit": "percent",
+                        "decimals": 2,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 5,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "id": 7,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 6
+                },
+                "type": "graph",
+                "title": "Pod Status - All Namespaces",
+                "targets": [
+                    {
+                        "expr": "count(kube_pod_status_phase{phase=\"Running\"}) by (namespace)",
+                        "legendFormat": "{{namespace}} - Running",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "short",
+                        "label": "Pod Count"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ],
+                "legend": {
+                    "show": true,
+                    "alignAsTable": true,
+                    "values": true,
+                    "current": true
+                }
+            },
+            {
+                "id": 8,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 6
+                },
+                "type": "graph",
+                "title": "Database Connections",
+                "targets": [
+                    {
+                        "expr": "pg_stat_database_numbackends",
+                        "legendFormat": "{{datname}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "short",
+                        "label": "Connections"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 9,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 0,
+                    "y": 14
+                },
+                "type": "graph",
+                "title": "User Service - Request Rate",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total{job=\"user-service\"}[5m]))",
+                        "legendFormat": "Requests/sec",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 8,
+                    "y": 14
+                },
+                "type": "graph",
+                "title": "Product Service - Request Rate",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total{job=\"product-service\"}[5m]))",
+                        "legendFormat": "Requests/sec",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 16,
+                    "y": 14
+                },
+                "type": "graph",
+                "title": "Order Service - Request Rate",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total{job=\"order-service\"}[5m]))",
+                        "legendFormat": "Requests/sec",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 12,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 0,
+                    "y": 22
+                },
+                "type": "graph",
+                "title": "User Service - Memory per Pod",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes{job=\"user-service\"} / 1024 / 1024",
+                        "legendFormat": "{{instance}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "decmbytes",
+                        "label": "MB"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 13,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 8,
+                    "y": 22
+                },
+                "type": "graph",
+                "title": "Product Service - Memory per Pod",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes{job=\"product-service\"} / 1024 / 1024",
+                        "legendFormat": "{{instance}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "decmbytes",
+                        "label": "MB"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 14,
+                "gridPos": {
+                    "h": 8,
+                    "w": 8,
+                    "x": 16,
+                    "y": 22
+                },
+                "type": "graph",
+                "title": "Order Service - Memory per Pod",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes{job=\"order-service\"} / 1024 / 1024",
+                        "legendFormat": "{{instance}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "decmbytes",
+                        "label": "MB"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 15,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 30
+                },
+                "type": "graph",
+                "title": "RabbitMQ - Queue Depth",
+                "targets": [
+                    {
+                        "expr": "rabbitmq_queue_messages",
+                        "legendFormat": "{{queue}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "short",
+                        "label": "Messages"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 16,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 30
+                },
+                "type": "graph",
+                "title": "RabbitMQ - Message Rate",
+                "targets": [
+                    {
+                        "expr": "rate(rabbitmq_queue_messages_published_total[5m])",
+                        "legendFormat": "Published/sec",
+                        "refId": "A"
+                    },
+                    {
+                        "expr": "rate(rabbitmq_queue_messages_delivered_total[5m])",
+                        "legendFormat": "Delivered/sec",
+                        "refId": "B"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "short",
+                        "label": "Messages/sec"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 17,
+                "gridPos": {
+                    "h": 10,
+                    "w": 24,
+                    "x": 0,
+                    "y": 38
+                },
+                "type": "table",
+                "title": "All Pods Status - Detailed View",
+                "targets": [
+                    {
+                        "expr": "kube_pod_info",
+                        "format": "table",
+                        "instant": true,
+                        "refId": "A"
+                    }
+                ],
+                "styles": [
+                    {
+                        "pattern": "Time",
+                        "type": "hidden"
+                    }
+                ],
+                "transform": "table"
+            },
+            {
+                "id": 18,
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 48
+                },
+                "type": "graph",
+                "title": "HTTP Status Codes - All Services",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (status, job)",
+                        "legendFormat": "{{job}} - {{status}}",
+                        "refId": "A"
+                    }
+                ],
+                "stack": true,
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ],
+                "legend": {
+                    "show": true,
+                    "alignAsTable": true,
+                    "values": true,
+                    "current": true
+                }
+            }
+        ]
+    },
+    "overwrite": true
+}

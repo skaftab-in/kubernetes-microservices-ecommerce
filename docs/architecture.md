@@ -243,6 +243,45 @@ CREATE INDEX idx_notification_logs_order_id ON notification_logs(order_id);
 - **Capacity Planning**: Understand resource usage
 - **Industry Standard**: Prometheus is de facto standard
 
+## Pros and Cons of Architecture
+
+### Pros
+
+1.  **Scalability**: Each service can be scaled independently based on demand. For example, if the Order Service experiences high traffic, it can be scaled up without affecting the User Service.
+2.  **Fault Isolation**: A failure in one service (e.g., Notification Service) does not bring down the entire system. The Order Service can continue to accept orders, and notifications will be processed when the service recovers.
+3.  **Technology Agnostic**: Different services can be built using different technologies (languages, frameworks, databases) best suited for their specific task.
+4.  **Deployment Independence**: Services can be deployed and updated independently, enabling faster release cycles and continuous deployment.
+5.  **Organizational Alignment**: Teams can be organized around specific business capabilities (e.g., a team for "Orders", a team for "Users").
+
+### Cons
+
+1.  **Complexity**: Microservices introduce significant complexity in terms of deployment, monitoring, and debugging. Distributed systems are inherently harder to manage than monolithic applications.
+2.  **Data Consistency**: Maintaining data consistency across multiple databases is challenging. There are no distributed transactions (ACID across services), so eventual consistency models must be used.
+3.  **Network Latency**: Communication between services happens over the network, introducing latency compared to in-process function calls in a monolith.
+4.  **Operational Overhead**: Requires a robust infrastructure (Kubernetes) and DevOps practices (CI/CD, monitoring) to manage effectively.
+5.  **Testing**: Integration and end-to-end testing are more difficult due to the number of moving parts and dependencies.
+
+## Monitoring Architecture
+
+The monitoring system is designed to provide full visibility into the health and performance of the microservices.
+
+### Components
+
+-   **Prometheus**: The core metric collection engine. It scrapes metrics from all services every 15 seconds.
+-   **Grafana**: The visualization layer. It connects to Prometheus and provides dashboards for real-time monitoring.
+-   **Exporters**:
+    -   **Application Metrics**: `prometheus-flask-exporter` in each service exposes request rates, latency, and error counts.
+    -   **Kubernetes Metrics**: `kube-state-metrics` (optional) exposes cluster-level metrics (pod status, resource usage).
+    -   **Node Metrics**: `node-exporter` (optional) exposes hardware metrics (CPU, memory, disk).
+
+### Key Metrics Monitored
+
+1.  **Service Health**: `up` metric indicates if the service is reachable.
+2.  **Traffic**: `flask_http_request_total` tracks the volume of requests.
+3.  **Latency**: `flask_http_request_duration_seconds` tracks how long requests take.
+4.  **Errors**: HTTP 5xx and 4xx status codes indicate failures.
+5.  **Saturation**: Memory and CPU usage indicate resource constraints.
+
 ## Security Considerations
 
 ### 1. Secrets Management
@@ -298,50 +337,6 @@ RabbitMQ can be scaled with clustering:
 - Multiple RabbitMQ nodes for high availability
 - Queue mirroring for redundancy
 - Multiple Notification Service consumers for throughput
-
-## Monitoring Strategy
-
-### Metrics Collected
-
-- **Request Rate**: Requests per second per service
-- **Response Time**: Latency percentiles (p50, p95, p99)
-- **Error Rate**: 4xx and 5xx responses
-- **Resource Usage**: CPU, memory, disk I/O
-
-### Alerting (Recommended)
-
-- High error rate (> 5%)
-- High latency (p95 > 1s)
-- Service unavailability
-- Database connection failures
-
-## Deployment Strategy
-
-### Rolling Updates
-
-- Zero-downtime deployments
-- Gradual rollout (25% at a time)
-- Automatic rollback on failure
-- Health checks ensure traffic only to healthy pods
-
-### Blue-Green Deployment (Future)
-
-- Deploy new version alongside old
-- Switch traffic after validation
-- Quick rollback if issues found
-
-## Future Enhancements
-
-1. **API Gateway**: Kong or Ambassador for advanced routing
-2. **Service Mesh**: Istio for traffic management and security
-3. **Distributed Tracing**: Jaeger for request tracing
-4. **Centralized Logging**: ELK stack or Loki
-5. **Auto-scaling**: HPA based on CPU/memory or custom metrics
-6. **CI/CD Pipeline**: GitHub Actions or GitLab CI
-7. **Database Migrations**: Alembic or Flyway
-8. **API Versioning**: Support multiple API versions
-9. **Rate Limiting**: Protect against abuse
-10. **Caching**: Redis for frequently accessed data
 
 ## Technology Choices
 

@@ -1,0 +1,294 @@
+{
+    "dashboard": {
+        "title": "Microservices Overview - Enhanced",
+        "uid": "microservices-enhanced",
+        "tags": [
+            "microservices",
+            "detailed"
+        ],
+        "timezone": "browser",
+        "schemaVersion": 27,
+        "version": 0,
+        "refresh": "10s",
+        "panels": [
+            {
+                "id": 1,
+                "gridPos": {
+                    "h": 7,
+                    "w": 8,
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "graph",
+                "title": "Request Rate (req/sec)",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (job)",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "reqps",
+                        "label": "requests/sec"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ],
+                "legend": {
+                    "show": true,
+                    "alignAsTable": false
+                }
+            },
+            {
+                "id": 2,
+                "gridPos": {
+                    "h": 7,
+                    "w": 8,
+                    "x": 8,
+                    "y": 0
+                },
+                "type": "graph",
+                "title": "Response Time (95th percentile)",
+                "targets": [
+                    {
+                        "expr": "histogram_quantile(0.95, sum(rate(flask_http_request_duration_seconds_bucket[5m])) by (job, le))",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "s",
+                        "label": "seconds"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 3,
+                "gridPos": {
+                    "h": 7,
+                    "w": 8,
+                    "x": 16,
+                    "y": 0
+                },
+                "type": "graph",
+                "title": "Memory Usage",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes / 1024 / 1024",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "decmbytes",
+                        "label": "MB"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "gridPos": {
+                    "h": 7,
+                    "w": 12,
+                    "x": 0,
+                    "y": 7
+                },
+                "type": "graph",
+                "title": "HTTP Status Codes",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (status)",
+                        "legendFormat": "{{status}}",
+                        "refId": "A"
+                    }
+                ],
+                "stack": true,
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "gridPos": {
+                    "h": 7,
+                    "w": 12,
+                    "x": 12,
+                    "y": 7
+                },
+                "type": "graph",
+                "title": "Requests by Service",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (job)",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "yaxes": [
+                    {
+                        "format": "reqps"
+                    },
+                    {
+                        "format": "short"
+                    }
+                ]
+            },
+            {
+                "id": 6,
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 0,
+                    "y": 14
+                },
+                "type": "singlestat",
+                "title": "Total Requests (24h)",
+                "targets": [
+                    {
+                        "expr": "sum(increase(flask_http_request_total[24h]))",
+                        "refId": "A"
+                    }
+                ],
+                "format": "none",
+                "valueName": "current",
+                "sparkline": {
+                    "show": true,
+                    "full": false
+                }
+            },
+            {
+                "id": 7,
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 6,
+                    "y": 14
+                },
+                "type": "singlestat",
+                "title": "Error Rate (%)",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total{status=~\"4..|5..\"}[5m])) / sum(rate(flask_http_request_total[5m])) * 100",
+                        "refId": "A"
+                    }
+                ],
+                "format": "percent",
+                "decimals": 2,
+                "valueName": "current",
+                "thresholds": "1,5",
+                "colors": [
+                    "green",
+                    "yellow",
+                    "red"
+                ],
+                "colorValue": true
+            },
+            {
+                "id": 8,
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 12,
+                    "y": 14
+                },
+                "type": "singlestat",
+                "title": "Average Response Time",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_duration_seconds_sum[5m])) / sum(rate(flask_http_request_duration_seconds_count[5m]))",
+                        "refId": "A"
+                    }
+                ],
+                "format": "s",
+                "decimals": 3,
+                "valueName": "current",
+                "thresholds": "0.5,1",
+                "colors": [
+                    "green",
+                    "yellow",
+                    "red"
+                ],
+                "colorValue": true,
+                "sparkline": {
+                    "show": true
+                }
+            },
+            {
+                "id": 9,
+                "gridPos": {
+                    "h": 4,
+                    "w": 6,
+                    "x": 18,
+                    "y": 14
+                },
+                "type": "singlestat",
+                "title": "Services Up",
+                "targets": [
+                    {
+                        "expr": "count(up == 1)",
+                        "refId": "A"
+                    }
+                ],
+                "format": "none",
+                "valueName": "current",
+                "thresholds": "1,3",
+                "colors": [
+                    "red",
+                    "yellow",
+                    "green"
+                ],
+                "colorValue": true
+            },
+            {
+                "id": 10,
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 18
+                },
+                "type": "table",
+                "title": "Request Details by Endpoint",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (job, method, status)",
+                        "format": "table",
+                        "instant": true,
+                        "refId": "A"
+                    }
+                ],
+                "styles": [
+                    {
+                        "pattern": "Time",
+                        "type": "hidden"
+                    },
+                    {
+                        "pattern": "Value",
+                        "type": "number",
+                        "unit": "reqps",
+                        "decimals": 2,
+                        "alias": "Req/sec"
+                    }
+                ],
+                "transform": "table"
+            }
+        ]
+    },
+    "overwrite": true
+}

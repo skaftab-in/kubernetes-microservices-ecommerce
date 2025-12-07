@@ -1,0 +1,619 @@
+{
+    "dashboard": {
+        "title": "Microservices - Professional Monitoring",
+        "uid": "microservices-pro",
+        "tags": [
+            "microservices",
+            "professional"
+        ],
+        "timezone": "browser",
+        "editable": true,
+        "schemaVersion": 27,
+        "version": 0,
+        "refresh": "5s",
+        "time": {
+            "from": "now-15m",
+            "to": "now"
+        },
+        "panels": [
+            {
+                "id": 1,
+                "gridPos": {
+                    "h": 7,
+                    "w": 4,
+                    "x": 0,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "User Service",
+                "description": "Service health status",
+                "targets": [
+                    {
+                        "expr": "up{job=\"user-service\"}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true,
+                    "orientation": "auto"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "decimals": 0,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "options": {
+                                    "1": {
+                                        "text": "UP",
+                                        "color": "green"
+                                    }
+                                }
+                            },
+                            {
+                                "type": "value",
+                                "options": {
+                                    "0": {
+                                        "text": "DOWN",
+                                        "color": "red"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 2,
+                "gridPos": {
+                    "h": 7,
+                    "w": 4,
+                    "x": 4,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Product Service",
+                "description": "Service health status",
+                "targets": [
+                    {
+                        "expr": "up{job=\"product-service\"}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true,
+                    "orientation": "auto"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "decimals": 0,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "options": {
+                                    "1": {
+                                        "text": "UP",
+                                        "color": "green"
+                                    }
+                                }
+                            },
+                            {
+                                "type": "value",
+                                "options": {
+                                    "0": {
+                                        "text": "DOWN",
+                                        "color": "red"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 3,
+                "gridPos": {
+                    "h": 7,
+                    "w": 4,
+                    "x": 8,
+                    "y": 0
+                },
+                "type": "gauge",
+                "title": "Order Service",
+                "description": "Service health status",
+                "targets": [
+                    {
+                        "expr": "up{job=\"order-service\"}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "showThresholdLabels": false,
+                    "showThresholdMarkers": true,
+                    "orientation": "auto"
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 1,
+                        "decimals": 0,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "red"
+                                },
+                                {
+                                    "value": 1,
+                                    "color": "green"
+                                }
+                            ]
+                        },
+                        "mappings": [
+                            {
+                                "type": "value",
+                                "options": {
+                                    "1": {
+                                        "text": "UP",
+                                        "color": "green"
+                                    }
+                                }
+                            },
+                            {
+                                "type": "value",
+                                "options": {
+                                    "0": {
+                                        "text": "DOWN",
+                                        "color": "red"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "id": 4,
+                "gridPos": {
+                    "h": 7,
+                    "w": 6,
+                    "x": 12,
+                    "y": 0
+                },
+                "type": "bargauge",
+                "title": "Memory Usage by Service",
+                "description": "Current memory consumption in MB",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes / 1024 / 1024",
+                        "legendFormat": "{{job}}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "orientation": "horizontal",
+                    "displayMode": "gradient",
+                    "showUnfilled": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "max": 300,
+                        "unit": "decmbytes",
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 200,
+                                    "color": "yellow"
+                                },
+                                {
+                                    "value": 250,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "id": 5,
+                "gridPos": {
+                    "h": 7,
+                    "w": 6,
+                    "x": 18,
+                    "y": 0
+                },
+                "type": "bargauge",
+                "title": "Request Rate by Service",
+                "description": "Requests per second",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (job)",
+                        "legendFormat": "{{job}}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "orientation": "horizontal",
+                    "displayMode": "gradient",
+                    "showUnfilled": true
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "min": 0,
+                        "unit": "reqps",
+                        "decimals": 2,
+                        "thresholds": {
+                            "mode": "absolute",
+                            "steps": [
+                                {
+                                    "value": 0,
+                                    "color": "blue"
+                                },
+                                {
+                                    "value": 5,
+                                    "color": "green"
+                                },
+                                {
+                                    "value": 10,
+                                    "color": "yellow"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 7
+                },
+                "type": "timeseries",
+                "title": "Request Rate - All Services",
+                "description": "HTTP requests per second over time",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (job)",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "last",
+                            "max"
+                        ]
+                    },
+                    "tooltip": {
+                        "mode": "multi"
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "drawStyle": "line",
+                            "lineInterpolation": "smooth",
+                            "lineWidth": 2,
+                            "fillOpacity": 20,
+                            "gradientMode": "opacity",
+                            "showPoints": "never",
+                            "spanNulls": true
+                        },
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "reqps"
+                    }
+                }
+            },
+            {
+                "id": 7,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 7
+                },
+                "type": "timeseries",
+                "title": "Response Time Distribution",
+                "description": "95th percentile response time",
+                "targets": [
+                    {
+                        "expr": "histogram_quantile(0.95, sum(rate(flask_http_request_duration_seconds_bucket[5m])) by (job, le))",
+                        "legendFormat": "{{job}} (p95)",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "last",
+                            "max"
+                        ]
+                    },
+                    "tooltip": {
+                        "mode": "multi"
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "drawStyle": "line",
+                            "lineInterpolation": "smooth",
+                            "lineWidth": 2,
+                            "fillOpacity": 20,
+                            "gradientMode": "opacity",
+                            "showPoints": "never"
+                        },
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "s",
+                        "decimals": 3
+                    }
+                }
+            },
+            {
+                "id": 8,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 15
+                },
+                "type": "barchart",
+                "title": "HTTP Status Codes Distribution",
+                "description": "Request count by status code",
+                "targets": [
+                    {
+                        "expr": "sum(increase(flask_http_request_total[5m])) by (status)",
+                        "legendFormat": "{{status}}",
+                        "refId": "A",
+                        "instant": true
+                    }
+                ],
+                "options": {
+                    "orientation": "horizontal",
+                    "xTickLabelRotation": 0,
+                    "legend": {
+                        "displayMode": "list",
+                        "placement": "bottom"
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "custom": {
+                            "fillOpacity": 80
+                        }
+                    }
+                }
+            },
+            {
+                "id": 9,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 15
+                },
+                "type": "timeseries",
+                "title": "Memory Usage Over Time",
+                "description": "Memory consumption per service",
+                "targets": [
+                    {
+                        "expr": "process_resident_memory_bytes / 1024 / 1024",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "last"
+                        ]
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "drawStyle": "line",
+                            "lineInterpolation": "smooth",
+                            "lineWidth": 2,
+                            "fillOpacity": 10,
+                            "showPoints": "never"
+                        },
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "decmbytes"
+                    }
+                }
+            },
+            {
+                "id": 10,
+                "gridPos": {
+                    "h": 8,
+                    "w": 24,
+                    "x": 0,
+                    "y": 23
+                },
+                "type": "heatmap",
+                "title": "Response Time Heatmap",
+                "description": "Response time distribution over time",
+                "targets": [
+                    {
+                        "expr": "sum(increase(flask_http_request_duration_seconds_bucket[1m])) by (le)",
+                        "format": "heatmap",
+                        "legendFormat": "{{le}}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "calculate": false,
+                    "cellGap": 2,
+                    "color": {
+                        "mode": "scheme",
+                        "scheme": "Spectral"
+                    },
+                    "yAxis": {
+                        "unit": "s"
+                    }
+                }
+            },
+            {
+                "id": 11,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 0,
+                    "y": 31
+                },
+                "type": "timeseries",
+                "title": "HTTP Requests by Status Code",
+                "description": "Request rate grouped by status",
+                "targets": [
+                    {
+                        "expr": "sum(rate(flask_http_request_total[5m])) by (status)",
+                        "legendFormat": "{{status}}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "last",
+                            "max"
+                        ]
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "drawStyle": "line",
+                            "lineInterpolation": "smooth",
+                            "lineWidth": 2,
+                            "fillOpacity": 30,
+                            "gradientMode": "opacity",
+                            "stacking": {
+                                "mode": "normal"
+                            }
+                        },
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "reqps"
+                    }
+                }
+            },
+            {
+                "id": 12,
+                "gridPos": {
+                    "h": 8,
+                    "w": 12,
+                    "x": 12,
+                    "y": 31
+                },
+                "type": "timeseries",
+                "title": "CPU Usage",
+                "description": "CPU time per service",
+                "targets": [
+                    {
+                        "expr": "rate(process_cpu_seconds_total[5m]) * 100",
+                        "legendFormat": "{{job}}",
+                        "refId": "A"
+                    }
+                ],
+                "options": {
+                    "legend": {
+                        "displayMode": "table",
+                        "placement": "bottom",
+                        "calcs": [
+                            "mean",
+                            "last",
+                            "max"
+                        ]
+                    }
+                },
+                "fieldConfig": {
+                    "defaults": {
+                        "custom": {
+                            "drawStyle": "line",
+                            "lineInterpolation": "smooth",
+                            "lineWidth": 2,
+                            "fillOpacity": 20
+                        },
+                        "color": {
+                            "mode": "palette-classic"
+                        },
+                        "unit": "percent",
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            }
+        ]
+    },
+    "overwrite": true
+}
